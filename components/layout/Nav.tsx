@@ -108,50 +108,60 @@ export function Nav() {
 
   useEffect(() => {
     const sectionIds = links.map((link) => link.href.split("#")[1]);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(`#${entry.target.id}`);
-          }
-        }
-        if (entries.length > 0 && entries.every((entry) => !entry.isIntersecting)) {
-          setActive("");
-        }
-      },
-      { rootMargin: "-35% 0px -65% 0px", threshold: 0 },
-    );
-
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
 
-    sections.forEach((section) => observer.observe(section));
-
-    const lastSectionHref = `#${sectionIds[sectionIds.length - 1]}`;
-
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      if (sections.length === 0) {
-        return;
+    const computeActive = () => {
+      if (sections.length === 0 || window.scrollY < 120) {
+        return "";
       }
-      if (window.scrollY < 120) {
-        setActive("");
-      } else if (
+
+      if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4
       ) {
-        setActive(lastSectionHref);
+        return `#${sections[sections.length - 1].id}`;
+      }
+
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let current = "";
+
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) {
+          current = `#${section.id}`;
+        } else {
+          break;
+        }
+      }
+
+      return current;
+    };
+
+    let frame: number | null = null;
+    const update = () => {
+      frame = null;
+      setScrolled(window.scrollY > 8);
+      setActive(computeActive());
+    };
+    const onScroll = () => {
+      if (frame === null) {
+        frame = window.requestAnimationFrame(update);
       }
     };
 
-    const frame = window.requestAnimationFrame(onScroll);
+    const initialFrame = window.requestAnimationFrame(update);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(initialFrame);
+      if (frame !== null) {
+        window.cancelAnimationFrame(frame);
+      }
       window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
