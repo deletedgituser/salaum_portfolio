@@ -2,24 +2,13 @@ import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
-    id: "project-1",
-    title: "[Project Title]",
+    id: "chainsaw-sound-detection",
+    title: "Edge-Based IoT Chainsaw Sound Detection System",
     description:
-      "[One or two sentences describing what the project does and the problem it solves.]",
-    url: "https://example.com",
-    repoUrl: "https://github.com/your-username/your-repo",
+      "An edge-based IoT system that detects chainsaw sounds in real time to support forest monitoring. The work covered dataset preparation, machine learning model training and evaluation, IoT integration, and a real-time monitoring dashboard.",
     imageSrc: "/media/project-placeholder.svg",
-    imageAlt: "Preview image for [Project Title]",
-    tags: ["[Technology]", "[Technology]"],
-  },
-  {
-    id: "project-2",
-    title: "[Another Project]",
-    description:
-      "[A short summary of this project, its purpose, and what makes it notable.]",
-    repoUrl: "https://github.com/your-username/another-repo",
-    imageSrc: "/media/project-placeholder-alt.svg",
-    imageAlt: "Preview image for [Another Project]",
-    tags: ["[Technology]", "[Technology]"],
+    imageAlt:
+      "Preview image for the Edge-Based IoT Chainsaw Sound Detection System",
+    tags: ["Edge Computing", "IoT", "Machine Learning", "Real-Time Monitoring"],
   },
 ];

@@ -1,11 +1,11 @@
 import type { Profile } from "@/lib/types";
 
 export const profile: Profile = {
-  name: "[Your Name]",
-  headline: "[Your Role / Tagline]",
+  name: "Wendel Rey C. Salaum",
+  headline: "Computer Programmer · IoT & Machine Learning",
   bio: [
-    "[Short introduction paragraph — who you are and what you focus on. Replace this placeholder with your own words.]",
-    "[Second paragraph — what you are currently working on, learning, or looking for. Replace this placeholder.]",
+    "I am a Summa Cum Laude graduate of BS Information Technology from Caraga State University, based in Ampayon, Butuan City. I currently serve as a Computer Programmer / Project Assistant II at the university's Human Resource Management Services (HRMS) Office.",
+    "My work spans web application development, database management, system integration, software testing, and technical documentation. I led the development of an edge-based IoT Chainsaw Sound Detection System for my capstone — from dataset preparation and model training to IoT integration and a real-time monitoring dashboard. I am especially interested in computer vision, image and video annotation, object detection, and intelligent environmental monitoring.",
   ],
-  location: "[City, Country]",
+  location: "Ampayon, Butuan City, Philippines",
 };

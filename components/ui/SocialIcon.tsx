@@ -8,6 +8,7 @@ type IconKey =
   | "facebook"
   | "youtube"
   | "email"
+  | "phone"
   | "website";
 
 const aliases: Record<string, IconKey> = {
@@ -23,6 +24,9 @@ const aliases: Record<string, IconKey> = {
   yt: "youtube",
   email: "email",
   mail: "email",
+  phone: "phone",
+  tel: "phone",
+  mobile: "phone",
   website: "website",
   globe: "website",
 };
@@ -72,6 +76,16 @@ const icons: Record<IconKey, ReactNode> = {
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m3.5 7 8.5 6 8.5-6" />
     </g>
+  ),
+  phone: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M6.6 3.5h-.9A2.2 2.2 0 0 0 3.5 5.7c0 8.1 6.7 14.8 14.8 14.8a2.2 2.2 0 0 0 2.2-2.2v-.9a1.6 1.6 0 0 0-1.2-1.6l-2.7-.7a1.6 1.6 0 0 0-1.6.5l-.9 1a12.4 12.4 0 0 1-5.4-5.4l1-.9a1.6 1.6 0 0 0 .5-1.6l-.7-2.7a1.6 1.6 0 0 0-1.6-1.2Z"
+    />
   ),
   website: (
     <g fill="none" stroke="currentColor" strokeWidth="1.8">

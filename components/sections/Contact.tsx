@@ -32,6 +32,21 @@ export function Contact() {
             </span>
           </a>
 
+          {contact.phone ? (
+            <a
+              href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+              className="group rounded-2xl border border-border p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                <SocialIcon name="phone" className="h-4 w-4" />
+                Phone
+              </span>
+              <span className="mt-2 block text-base font-medium underline-offset-4 group-hover:underline">
+                {contact.phone}
+              </span>
+            </a>
+          ) : null}
+
           {contact.socials.map((social) => (
             <a
               key={social.label}

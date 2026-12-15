@@ -2,23 +2,15 @@ import type { AcademicEntry } from "@/lib/types";
 
 export const academics: AcademicEntry[] = [
   {
-    id: "degree-1",
-    institution: "[Your University]",
-    credential: "[Degree / Program]",
-    field: "[Field of Study]",
-    startDate: "2020-08",
-    endDate: "2024-06",
+    id: "bsit-csu",
+    institution: "Caraga State University – Main Campus",
+    credential: "Bachelor of Science in Information Technology",
+    field: "Information Technology",
+    startDate: "2022-08",
+    endDate: "2026-06",
     details: [
-      "[Academic achievement, honor, or highlight]",
-      "[Relevant coursework, thesis, or research topic]",
+      "Graduated Summa Cum Laude",
+      "Capstone: Edge-Based IoT Chainsaw Sound Detection System",
     ],
-  },
-  {
-    id: "degree-2",
-    institution: "[Previous School]",
-    credential: "[Certificate / Diploma]",
-    field: "[Field of Study]",
-    startDate: "2018-08",
-    endDate: "2020-06",
   },
 ];
