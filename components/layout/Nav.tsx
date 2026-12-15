@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
@@ -15,6 +16,7 @@ const links = [
 ] as const;
 
 export function Nav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -108,12 +110,24 @@ export function Nav() {
 
   useEffect(() => {
     const sectionIds = links.map((link) => link.href.split("#")[1]);
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
+    const isHome = pathname === "/";
+    const sections = isHome
+      ? sectionIds
+          .map((id) => document.getElementById(id))
+          .filter((section): section is HTMLElement => section !== null)
+      : [];
+    const routeActive = pathname.startsWith("/projects/")
+      ? "#projects"
+      : pathname.startsWith("/experience/")
+        ? "#employment"
+        : "";
 
     const computeActive = () => {
-      if (sections.length === 0 || window.scrollY < 120) {
+      if (!isHome || sections.length === 0) {
+        return routeActive;
+      }
+
+      if (window.scrollY < 120) {
         return "";
       }
 
@@ -163,7 +177,7 @@ export function Nav() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <>
