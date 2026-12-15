@@ -21,6 +21,13 @@ export const projects: Project[] = [
       "Detected chainsaw sounds at ≥90% accuracy through 50 m with ≈2.17 s mean alert latency.",
       "Passed 31/31 dashboard functional tests with real-time georeferenced events.",
     ],
+    features: [
+      "On-device chainsaw sound classification on a Raspberry Pi",
+      "Temporal confidence accumulation to suppress transient false alerts",
+      "GPS-tagged detections with SQLite offline buffering and retransmission",
+      "JWT-protected event API with PostgreSQL persistence and SSE streaming",
+      "Real-time georeferenced dashboard with map, event list, and role-based views",
+    ],
     architecture: {
       idea: [
         "Edge AI system that detects chainsaw sounds on a Raspberry Pi to support forest monitoring.",
@@ -101,6 +108,14 @@ export const projects: Project[] = [
       "Tracks focus, distraction, away, and break totals in SQLite with a focus-score dashboard and session history.",
       "Provides browser audio/visual alerts, pause-break mode, and detection calibration controls.",
     ],
+    features: [
+      "Real-time study state tracking: focused, distracted, away, and paused",
+      "Grace windows that suppress single-frame false alarms",
+      "Browser audio/visual alerts with a one-tap pause-break mode",
+      "Behavioral dashboard with focus score, totals, session history, and event log",
+      "Detection calibration with stateless test detection and live diagnostics",
+      "Sequential frame backpressure with in-memory-only frame processing",
+    ],
     confidentialNote: CONFIDENTIAL_NOTE,
     architecture: {
       idea: [
@@ -156,6 +171,13 @@ export const projects: Project[] = [
       "Streams updates to the public display in real time using Server-Sent Events.",
       "Provides a protected admin panel for managing candidates, votes, and categories.",
     ],
+    features: [
+      "Live category-based vote tallies with counts and percentages",
+      "Election summary across nomination categories",
+      "Real-time public display updates via Server-Sent Events",
+      "Protected admin panel for candidates, votes, search, and categories",
+      "Database-backed persistence for candidates, categories, and votes",
+    ],
     confidentialNote: CONFIDENTIAL_NOTE,
     architecture: {
       idea: [
@@ -190,6 +212,14 @@ export const projects: Project[] = [
       "Supports secure first-launch account setup with Argon2id authentication and local SQLite persistence.",
       "Lets operators author and preview assessments with video, timed, question, response, and instruction stages.",
       "Provides session control, candidate display, media playback, session history, and settings in a desktop app.",
+    ],
+    features: [
+      "First-launch local account setup with secure authentication",
+      "Assessment editor with ordered video, timed, question, response, and instruction stages",
+      "Media import for folders and supported files",
+      "Assessment preview plus duplicate and delete controls",
+      "Session control and a dedicated candidate display",
+      "Session history, settings, and local SQLite persistence",
     ],
     confidentialNote: CONFIDENTIAL_NOTE,
     architecture: {

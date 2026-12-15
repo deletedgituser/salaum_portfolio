@@ -20,6 +20,7 @@ function ProjectMedia({
     return (
       <Link
         href={href}
+        transitionTypes={["nav-forward"]}
         aria-label={`View ${project.title}`}
         className="media-fallback flex h-full w-full items-center justify-center p-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
@@ -33,6 +34,7 @@ function ProjectMedia({
   return (
     <Link
       href={href}
+      transitionTypes={["nav-forward"]}
       aria-label={`View ${project.title}`}
       className="group block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
     >
@@ -74,6 +76,7 @@ export function Projects() {
                     <h3 className="text-base font-semibold">
                       <Link
                         href={`/projects/${project.id}`}
+                        transitionTypes={["nav-forward"]}
                         className="rounded-sm underline-offset-4 transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         {project.title}
@@ -117,6 +120,7 @@ export function Projects() {
                   <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-medium">
                     <Link
                       href={`/projects/${project.id}`}
+                      transitionTypes={["nav-forward"]}
                       className="rounded-sm text-accent underline-offset-4 transition-opacity hover:underline hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       View project <span aria-hidden="true">→</span>

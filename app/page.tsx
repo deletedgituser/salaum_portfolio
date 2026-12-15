@@ -6,16 +6,20 @@ import { Projects } from "@/components/sections/Projects";
 import { Employment } from "@/components/sections/Employment";
 import { Contact } from "@/components/sections/Contact";
 
+import { PageTransition } from "@/components/layout/PageTransition";
+
 export default function Home() {
   return (
-    <div className="page-enter flex flex-col">
-      <Hero />
-      <About />
-      <Academics />
-      <Certificates />
-      <Projects />
-      <Employment />
-      <Contact />
-    </div>
+    <PageTransition>
+      <div className="flex flex-col">
+        <Hero />
+        <About />
+        <Academics />
+        <Certificates />
+        <Projects />
+        <Employment />
+        <Contact />
+      </div>
+    </PageTransition>
   );
 }

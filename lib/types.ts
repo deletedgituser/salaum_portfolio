@@ -66,6 +66,7 @@ export interface Project {
   featured?: boolean;
   role?: string;
   highlights?: string[];
+  features?: string[];
   confidentialNote?: string;
   architecture?: ProjectArchitecture;
   gallery?: ProjectGalleryItem[];
@@ -79,6 +80,9 @@ export interface EmploymentEntry {
   startDate: IsoMonth;
   endDate?: EndDate;
   achievements?: string[];
+  features?: string[];
+  impact?: string[];
+  experienceGained?: string[];
   logoSrc?: string;
   logoAlt?: string;
   tags?: string[];

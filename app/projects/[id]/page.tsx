@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { ArchitectureShowcase } from "@/components/projects/ArchitectureShowcase";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Tag } from "@/components/ui/Tag";
+import { SystemFeatures } from "@/components/ui/SystemFeatures";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -45,8 +47,9 @@ export default async function ProjectPage({
   }
 
   return (
-    <div className="page-enter">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <PageTransition>
+      <div>
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -138,8 +141,10 @@ export default async function ProjectPage({
         </article>
 
         <ArchitectureShowcase architecture={project.architecture} />
+        <SystemFeatures features={project.features} />
         <ProjectGallery items={project.gallery} />
       </div>
-    </div>
+      </div>
+    </PageTransition>
   );
 }
