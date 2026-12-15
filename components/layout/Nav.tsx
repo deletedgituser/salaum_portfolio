@@ -15,6 +15,8 @@ const links = [
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef(true);
@@ -103,12 +105,62 @@ export function Nav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const sectionIds = links.map((link) => link.href.slice(1));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(`#${entry.target.id}`);
+          }
+        }
+        if (entries.length > 0 && entries.every((entry) => !entry.isIntersecting)) {
+          setActive("");
+        }
+      },
+      { rootMargin: "-35% 0px -65% 0px", threshold: 0 },
+    );
+
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    sections.forEach((section) => observer.observe(section));
+
+    const lastSectionHref = `#${sectionIds[sectionIds.length - 1]}`;
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.scrollY < 120) {
+        setActive("");
+      } else if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        setActive(lastSectionHref);
+      }
+    };
+
+    const frame = window.requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+      <header
+        className={`sticky top-0 z-40 border-b border-border backdrop-blur transition-shadow duration-200 ${
+          scrolled ? "bg-background/90 shadow-sm" : "bg-background/80"
+        }`}
+      >
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6"
+        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
       >
         <a
           href="#main"
@@ -118,16 +170,28 @@ export function Nav() {
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link) => {
+            const isActive = active === link.href;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative rounded-md px-3 py-2 text-sm transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    isActive ? "text-foreground" : "text-muted-foreground"
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-3 bottom-0.5 h-0.5 origin-left rounded-full bg-accent-gold transition-transform duration-200 ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">
@@ -187,7 +251,7 @@ export function Nav() {
               open ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
             }`}
           >
-            <div className="mx-auto flex max-w-5xl items-center justify-between px-2 pb-3">
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-2 pb-3">
               <span className="text-sm font-semibold tracking-tight">
                 {profile.name}
               </span>
@@ -211,21 +275,29 @@ export function Nav() {
               </button>
             </div>
 
-            <ul className="mx-auto flex max-w-5xl flex-col gap-1">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => closeMenu(false)}
-                    className="block rounded-md px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+            <ul className="mx-auto flex max-w-6xl flex-col gap-1">
+              {links.map((link) => {
+                const isActive = active === link.href;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => closeMenu(false)}
+                      aria-current={isActive ? "location" : undefined}
+                      className={`block rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                        isActive
+                          ? "bg-surface-muted text-foreground"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
-            <div className="mx-auto mt-3 flex max-w-5xl items-center gap-3 border-t border-border px-2 pt-3">
+            <div className="mx-auto mt-3 flex max-w-6xl items-center gap-3 border-t border-border px-2 pt-3">
               <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Appearance
               </span>

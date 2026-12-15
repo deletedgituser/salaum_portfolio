@@ -6,6 +6,7 @@ export interface Profile {
   name: string;
   headline: string;
   intro?: string;
+  focusAreas?: string[];
   bio: string[];
   location?: string;
   avatarSrc?: string;
@@ -32,6 +33,9 @@ export interface Project {
   imageSrc?: string;
   imageAlt?: string;
   tags?: string[];
+  featured?: boolean;
+  role?: string;
+  highlights?: string[];
 }
 
 export interface EmploymentEntry {
@@ -44,6 +48,7 @@ export interface EmploymentEntry {
   achievements?: string[];
   logoSrc?: string;
   logoAlt?: string;
+  tags?: string[];
 }
 
 export interface Certificate {
@@ -56,6 +61,12 @@ export interface Certificate {
   imageSrc?: string;
   imageAlt?: string;
   skills?: string[];
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  items: string[];
 }
 
 export interface SocialLink {

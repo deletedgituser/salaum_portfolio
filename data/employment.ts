@@ -13,5 +13,12 @@ export const employment: EmploymentEntry[] = [
       "Manage databases and integrate systems to support office workflows.",
       "Perform software testing and prepare technical documentation.",
     ],
+    tags: [
+      "Web Development",
+      "Database Management",
+      "System Integration",
+      "Software Testing",
+      "Technical Documentation",
+    ],
   },
 ];

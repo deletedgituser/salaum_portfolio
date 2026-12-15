@@ -27,6 +27,7 @@
   --color-accent-gold-foreground: var(--accent-gold-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,9 +71,36 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+.hero-backdrop {
+  background-image:
+    radial-gradient(
+      55% 55% at 88% 8%,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 45% at 8% 92%,
+      color-mix(in srgb, var(--accent-gold) 14%, transparent),
+      transparent 70%
+    );
+}
+
+.media-fallback {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 24%, var(--surface-muted)),
+    color-mix(in srgb, var(--accent-gold) 20%, var(--surface-muted))
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,
@@ -80,7 +108,9 @@ body {
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }
