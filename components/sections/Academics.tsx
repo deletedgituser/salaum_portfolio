@@ -28,6 +28,11 @@ export function Academics() {
                     {entry.institution}
                     {entry.field ? ` — ${entry.field}` : ""}
                   </p>
+                  {entry.location ? (
+                    <p className="mt-0.5 text-sm text-muted-foreground">
+                      {entry.location}
+                    </p>
+                  ) : null}
                   {entry.details && entry.details.length > 0 ? (
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
                       {entry.details.map((detail, detailIndex) => (

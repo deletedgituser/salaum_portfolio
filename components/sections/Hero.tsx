@@ -13,24 +13,24 @@ export function Hero() {
         className="hero-backdrop pointer-events-none absolute inset-0 z-0"
       />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-20">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <div className="flex flex-row items-center gap-4 sm:gap-6">
           {profile.avatarSrc ? (
             <Image
               src={profile.avatarSrc}
               alt={profile.avatarAlt ?? profile.name}
-              width={80}
-              height={80}
+              width={256}
+              height={256}
               priority
-              className="h-16 w-16 shrink-0 rounded-2xl border border-border object-cover sm:h-20 sm:w-20"
+              className="h-24 w-24 shrink-0 rounded-2xl border border-border object-cover sm:h-36 sm:w-36 lg:h-40 lg:w-40"
             />
           ) : null}
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-muted-foreground">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-medium leading-snug text-muted-foreground sm:text-sm">
               {profile.headline}
             </p>
             <h1
               id="hero-title"
-              className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
+              className="mt-1 break-words text-2xl font-semibold leading-tight tracking-tight sm:mt-2 sm:text-4xl lg:text-5xl"
             >
               {profile.name}
             </h1>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { skills } from "@/data/skills";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,6 +9,33 @@ export function About() {
     <Section id="about" title="About">
       <Reveal>
         <div className="space-y-6">
+          {profile.photos && profile.photos.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {profile.photos.map((photo) => (
+                <figure
+                  key={photo.src}
+                  className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-surface-muted">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={1120}
+                      height={1400}
+                      style={photo.position ? { objectPosition: photo.position } : undefined}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  {photo.caption ? (
+                    <figcaption className="p-2.5 text-xs text-muted-foreground sm:p-3 sm:text-sm">
+                      {photo.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ))}
+            </div>
+          ) : null}
+
           <div className="space-y-4 text-base leading-7 text-foreground">
             {profile.bio.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>

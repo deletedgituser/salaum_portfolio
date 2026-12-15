@@ -6,8 +6,10 @@ export const skills: SkillGroup[] = [
     title: "Development & Systems",
     items: [
       "Web Application Development",
-      "Database Management",
-      "System Integration",
+      "Next.js, NestJS & Nuxt.js",
+      "FastAPI",
+      "Firebird, MySQL & PostgreSQL",
+      "API & System Integration",
     ],
   },
   {
@@ -17,6 +19,7 @@ export const skills: SkillGroup[] = [
       "Dataset Preparation",
       "Model Training & Evaluation",
       "Edge Deployment",
+      "AI-Assisted Development",
     ],
   },
   {

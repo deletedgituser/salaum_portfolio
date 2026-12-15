@@ -77,9 +77,6 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-3 text-xs text-muted-foreground">
-          Built with Next.js &amp; Tailwind CSS.
-        </p>
       </div>
     </footer>
   );

@@ -2,6 +2,13 @@ export type IsoMonth = `${number}-${number}`;
 
 export type EndDate = IsoMonth | "present";
 
+export interface ProfilePhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+  position?: string;
+}
+
 export interface Profile {
   name: string;
   headline: string;
@@ -12,6 +19,7 @@ export interface Profile {
   avatarSrc?: string;
   avatarAlt?: string;
   resumeUrl?: string;
+  photos?: ProfilePhoto[];
 }
 
 export interface AcademicEntry {
@@ -19,6 +27,7 @@ export interface AcademicEntry {
   institution: string;
   credential: string;
   field?: string;
+  location?: string;
   startDate: IsoMonth;
   endDate?: EndDate;
   details?: string[];

@@ -9,9 +9,9 @@ export const projects: Project[] = [
       "Edge AI-Based Prototype for Chainsaw Sound Detection with Interactive Web Dashboard",
     description:
       "An edge AI system that detects chainsaw sounds on a Raspberry Pi to support forest monitoring, paired with a real-time georeferenced web dashboard.",
-    imageSrc: "/media/project-chainsaw.svg",
+    imageSrc: "/media/project-chainsaw-live-map.jpg",
     imageAlt:
-      "Illustration of a sound waveform, forest treeline, and edge sensor representing chainsaw sound detection",
+      "Live map dashboard showing a georeferenced chainsaw detection marker, map legend, and operations console navigation",
     tags: ["Edge AI", "TensorFlow Lite", "Real-Time Dashboard"],
     featured: true,
     role: "Capstone Project Lead",
@@ -53,18 +53,26 @@ export const projects: Project[] = [
       },
       {
         id: "chainsaw-architecture",
-        src: "/media/project-chainsaw-architecture.svg",
-        alt: "Architecture diagram showing five layers from acoustic input and Raspberry Pi edge processing to HTTP events, backend storage, and a live dashboard",
+        src: "/media/project-chainsaw-architecture-diagram.png",
+        alt: "Five-layer architecture diagram showing acoustic input, Raspberry Pi edge processing, FastAPI backend and PostgreSQL data layer, and React TypeScript dashboard presentation",
         caption:
-          "System architecture: audio flows from microphone input through edge inference to backend storage and a live dashboard.",
+          "System architecture: five functional layers from acoustic input and edge processing to backend data and dashboard presentation.",
         category: "architecture",
       },
       {
         id: "chainsaw-frontend",
-        src: "/media/project-chainsaw-frontend.jpg",
-        alt: "Screenshot of the live monitoring dashboard showing a georeferenced detection map and a detection cluster detail panel",
+        src: "/media/project-chainsaw-live-map.jpg",
+        alt: "Live map dashboard showing a georeferenced chainsaw detection marker, legend, and operations console navigation",
         caption:
-          "Frontend dashboard: live georeferenced detections and clustered event details.",
+          "Frontend live map: georeferenced detection markers with map legend and live status.",
+        category: "frontend",
+      },
+      {
+        id: "chainsaw-detections",
+        src: "/media/project-chainsaw-detections.png",
+        alt: "Active detections page showing an urgent chainsaw detection queue with confidence, location, coordinates, and action buttons",
+        caption:
+          "Frontend detections queue: prioritized active detections with confidence, location, and response actions.",
         category: "frontend",
       },
       {
@@ -74,6 +82,62 @@ export const projects: Project[] = [
         caption:
           "Backend and data pipeline: event ingestion, storage, live streaming, and retransmission after reconnect.",
         category: "backend",
+      },
+    ],
+  },
+  {
+    id: "focuslens-study-tracker",
+    title: "FocusLens — Study Focus & Distraction Tracker",
+    description:
+      "A mobile-first study focus tracker that uses the phone camera to classify focused, distracted, away, and paused states in real time, alerting students when they drift and summarizing their focus behavior over time.",
+    imageSrc: "/media/project-focuslens-dashboard.png",
+    imageAlt:
+      "FocusLens dashboard screenshot showing focus score, behavioral totals, and session history",
+    tags: ["FastAPI", "YOLOv8n", "SQLite"],
+    role: "Developer",
+    highlights: [
+      "Classifies camera frames as focused, distracted, away, or paused with grace windows that suppress single-frame false alarms.",
+      "Runs YOLOv8n detection with NCNN on a Raspberry Pi while keeping raw camera frames in memory only.",
+      "Tracks focus, distraction, away, and break totals in SQLite with a focus-score dashboard and session history.",
+      "Provides browser audio/visual alerts, pause-break mode, and detection calibration controls.",
+    ],
+    confidentialNote: CONFIDENTIAL_NOTE,
+    architecture: {
+      idea: [
+        "Mobile-first study focus tracker that classifies focused, distracted, away, and paused states from the phone camera.",
+        "Alerts students when they drift past short grace windows and summarizes focus behavior over time.",
+      ],
+      architecture: [
+        "Phone browser captures frames and posts them sequentially to a single-worker FastAPI service on a Raspberry Pi.",
+        "Frames are processed in memory by an NCNN YOLOv8n detector and a four-state grace-window state machine.",
+        "SQLite stores sessions, state events, and settings while a dashboard polls live totals and history.",
+      ],
+      frontend: [
+        "Responsive mobile-first UI provides Session, Dashboard, and Detection views with light and dark styling.",
+        "Camera preview, browser audio/visual alerts, pause-break controls, live diagnostics, and a focus-score dashboard.",
+      ],
+      backend: [
+        "FastAPI exposes session, frame, detection-settings, readiness, and history APIs.",
+        "NCNN YOLOv8n detection maps person and distraction objects to states; SQLite persists sessions, events, and settings.",
+        "Single-worker frame backpressure and readiness checks keep processing reliable on a Raspberry Pi.",
+      ],
+    },
+    gallery: [
+      {
+        id: "focuslens-dashboard",
+        src: "/media/project-focuslens-dashboard.png",
+        alt: "FocusLens dashboard screenshot showing behavioral summary, focus score, focus, distraction and break totals, and session history",
+        caption:
+          "Dashboard view: focus score, behavioral totals, and session history.",
+        category: "frontend",
+      },
+      {
+        id: "focuslens-live-session",
+        src: "/media/project-focuslens-live-session.png",
+        alt: "FocusLens live session screen showing session status, start, pause, resume and end controls with live focus, distraction, away, break and focus score tiles",
+        caption:
+          "Live session view: camera monitoring controls with live state totals.",
+        category: "frontend",
       },
     ],
   },
@@ -114,12 +178,12 @@ export const projects: Project[] = [
   },
   {
     id: "sjt-hrms",
-    title: "SJT HRMS — Situational Judgment Test Platform",
+    title: "CAS HRMS (Competency Assessment Simulation)— Situational Judgment Test Platform",
     description:
-      "A local desktop platform for authoring and running Situational Judgment Tests, giving operators secure local accounts, guided assessment authoring, session control, and a dedicated candidate display.",
-    imageSrc: "/media/project-sjt.svg",
+      "A local desktop platform for authoring and running Situational Judgment Tests for the virtual assessment environment, giving operators secure local accounts, guided assessment authoring, session control, and a dedicated candidate display.",
+    imageSrc: "/media/project-sjt-assessment-editor.png",
     imageAlt:
-      "Illustration of a desktop assessment workspace with a video stage and session timeline for the SJT HRMS platform",
+      "CAS HRMS assessment editor screenshot showing assessment details, media import, and ordered video, instruction, and timed stages",
     tags: ["Tauri", "Vue", "SQLite"],
     role: "Developer",
     highlights: [
@@ -130,7 +194,7 @@ export const projects: Project[] = [
     confidentialNote: CONFIDENTIAL_NOTE,
     architecture: {
       idea: [
-        "Local desktop platform for authoring and running Situational Judgment Tests.",
+        "Local desktop platform for authoring and running Situational Judgment Tests for Competency Assessment Simulation.",
         "Keeps assessments, sessions, and candidate display under local operator control.",
       ],
       architecture: [
@@ -146,5 +210,15 @@ export const projects: Project[] = [
         "Argon2id account security and SQLite persistence run entirely on the local machine.",
       ],
     },
+    gallery: [
+      {
+        id: "cas-assessment-editor",
+        src: "/media/project-sjt-assessment-editor.png",
+        alt: "CAS HRMS assessment editor screenshot showing assessment details, media import, and ordered video, instruction, and timed stages",
+        caption:
+          "Assessment editor: build ordered assessment stages and import media for candidate sessions.",
+        category: "frontend",
+      },
+    ],
   },
 ];
