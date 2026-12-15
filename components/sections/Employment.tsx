@@ -20,6 +20,7 @@ export function Employment() {
               <Reveal delay={index * 60} className="h-full">
                 <Link
                   href={`/experience/${entry.id}`}
+                  transitionTypes={["nav-forward"]}
                   className="group block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <Card className="flex h-full flex-col">

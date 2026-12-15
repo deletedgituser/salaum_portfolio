@@ -4,6 +4,7 @@ import "./globals.css";
 import { profile } from "@/data/profile";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
+import { SmoothHashScroll } from "@/components/layout/SmoothHashScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SmoothHashScroll />
         <Nav />
         <main id="main" className="flex-1">
           {children}
