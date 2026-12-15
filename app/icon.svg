@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a5f" />
+      <stop offset="1" stop-color="#0f1b2d" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.22" r="0.85">
+      <stop offset="0" stop-color="#8fb3e0" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#8fb3e0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)" />
+  <rect width="512" height="512" fill="url(#glow)" />
+
+  <g stroke="#8fb3e0" stroke-opacity="0.08" stroke-width="1">
+    <path d="M-40 120 632 472M-40 240 632 592M-40 360 632 712" />
+  </g>
+
+  <g fill="none" stroke="#e3c06a">
+    <circle cx="256" cy="250" r="148" stroke-opacity="0.35" />
+    <circle cx="256" cy="250" r="190" stroke-opacity="0.16" />
+  </g>
+
+  <g fill="#e3c06a">
+    <circle cx="256" cy="74" r="5" />
+    <circle cx="432" cy="250" r="3.5" opacity="0.7" />
+    <circle cx="80" cy="250" r="3.5" opacity="0.7" />
+  </g>
+
+  <text x="256" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="164" font-weight="700" letter-spacing="4" fill="#f7f3ea">WS</text>
+  <text x="256" y="356" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="9" fill="#e3c06a">SALAUM</text>
+
+  <g fill="none" stroke="#e3c06a" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+    <path d="M40 96V58a18 18 0 0 1 18-18h38" />
+    <path d="M472 416v38a18 18 0 0 1-18 18h-38" />
+  </g>
+</svg>
