@@ -12,8 +12,8 @@ export const profile: Profile = {
     "Intelligent Environmental Monitoring",
   ],
   bio: [
-    "I am a Summa Cum Laude graduate of BS Information Technology from Caraga State University, based in Ampayon, Butuan City. I currently serve as a Computer Programmer / Project Assistant II at the university's Human Resource Management Services (HRMS) Office.",
-    "My work spans web application development, database management, system integration, software testing, and technical documentation. I led the development of an edge-based IoT Chainsaw Sound Detection System for my capstone — from dataset preparation and model training to IoT integration and a real-time monitoring dashboard. I am especially interested in computer vision, image and video annotation, object detection, and intelligent environmental monitoring.",
+    "Summa Cum Laude BS Information Technology graduate from Caraga State University. Currently a Computer Programmer / Project Assistant II at the university's HRMS Office.",
+    "I build web applications, manage databases, and handle system integration, testing, and documentation. My capstone was an edge-based IoT chainsaw sound detection system with a real-time monitoring dashboard.",
   ],
   location: "Ampayon, Butuan City, Philippines",
   avatarSrc: "/media/avatar.svg",

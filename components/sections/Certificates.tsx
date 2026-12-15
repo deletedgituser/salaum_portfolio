@@ -4,26 +4,16 @@ import { formatMonth } from "@/lib/format";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/layout/Section";
-import { Tag } from "@/components/ui/Tag";
 
 export function Certificates() {
   return (
-    <Section
-      id="certificates"
-      eyebrow="Credentials"
-      title="Certificates"
-      description="Certifications and credentials I have earned."
-    >
+    <Section id="certificates" title="Certificates">
       {certificates.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-surface/60 p-8">
-          <p className="text-sm font-medium text-foreground">
-            Certificates will appear here
+        <Card className="border-dashed">
+          <p className="text-sm text-muted-foreground">
+            Verified credentials will appear here.
           </p>
-          <p className="mt-1 max-w-md text-sm leading-6 text-muted-foreground">
-            Verified credentials and certifications will be added as they are
-            earned.
-          </p>
-        </div>
+        </Card>
       ) : (
         <ol className="space-y-4">
           {certificates.map((certificate, index) => (
@@ -35,15 +25,15 @@ export function Certificates() {
                       <Image
                         src={certificate.imageSrc}
                         alt={certificate.imageAlt ?? certificate.title}
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 shrink-0 rounded-xl border border-border object-cover"
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 shrink-0 rounded-xl border border-border object-cover"
                       />
                     ) : null}
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                        <h3 className="text-lg font-semibold">
+                        <h3 className="text-base font-semibold">
                           {certificate.title}
                         </h3>
                         <p className="text-sm text-muted-foreground">
@@ -51,12 +41,12 @@ export function Certificates() {
                         </p>
                       </div>
 
-                      <p className="mt-1 text-sm font-medium text-foreground">
+                      <p className="mt-1 text-sm text-foreground">
                         {certificate.issuer}
                       </p>
 
                       {certificate.credentialId || certificate.credentialUrl ? (
-                        <p className="mt-2 text-sm text-muted-foreground">
+                        <p className="mt-1 text-sm text-muted-foreground">
                           {certificate.credentialId ? (
                             <span>ID: {certificate.credentialId}</span>
                           ) : null}
@@ -78,13 +68,9 @@ export function Certificates() {
                       ) : null}
 
                       {certificate.skills && certificate.skills.length > 0 ? (
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {certificate.skills.map((skill) => (
-                            <li key={skill}>
-                              <Tag>{skill}</Tag>
-                            </li>
-                          ))}
-                        </ul>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {certificate.skills.join(", ")}
+                        </p>
                       ) : null}
                     </div>
                   </div>

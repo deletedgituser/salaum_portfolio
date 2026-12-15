@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const links = [
-  { href: "#about", label: "Info" },
-  { href: "#academics", label: "Academics" },
-  { href: "#certificates", label: "Certificates" },
-  { href: "#projects", label: "Projects" },
-  { href: "#employment", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "Info" },
+  { href: "/#academics", label: "Academics" },
+  { href: "/#certificates", label: "Certificates" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#employment", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
 ] as const;
 
 export function Nav() {
@@ -106,7 +107,7 @@ export function Nav() {
   }, [open]);
 
   useEffect(() => {
-    const sectionIds = links.map((link) => link.href.slice(1));
+    const sectionIds = links.map((link) => link.href.split("#")[1]);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -131,6 +132,9 @@ export function Nav() {
 
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
+      if (sections.length === 0) {
+        return;
+      }
       if (window.scrollY < 120) {
         setActive("");
       } else if (
@@ -162,19 +166,19 @@ export function Nav() {
         aria-label="Primary"
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
       >
-        <a
-          href="#main"
+        <Link
+          href="/"
           className="rounded-md text-sm font-semibold tracking-tight transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {profile.name}
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((link) => {
-            const isActive = active === link.href;
+            const isActive = active === `#${link.href.split("#")[1]}`;
             return (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative rounded-md px-3 py-2 text-sm transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
@@ -188,7 +192,7 @@ export function Nav() {
                       isActive ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -277,10 +281,10 @@ export function Nav() {
 
             <ul className="mx-auto flex max-w-6xl flex-col gap-1">
               {links.map((link) => {
-                const isActive = active === link.href;
+                const isActive = active === `#${link.href.split("#")[1]}`;
                 return (
                   <li key={link.href}>
-                    <a
+                    <Link
                       href={link.href}
                       onClick={() => closeMenu(false)}
                       aria-current={isActive ? "location" : undefined}
@@ -291,14 +295,14 @@ export function Nav() {
                       }`}
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
             </ul>
 
             <div className="mx-auto mt-3 flex max-w-6xl items-center gap-3 border-t border-border px-2 pt-3">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              <span className="text-sm font-medium text-muted-foreground">
                 Appearance
               </span>
               <ThemeToggle />

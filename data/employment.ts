@@ -9,16 +9,10 @@ export const employment: EmploymentEntry[] = [
     startDate: "2026-07",
     endDate: "2026-12",
     achievements: [
-      "Build and maintain web applications in support of HRMS operations.",
-      "Manage databases and integrate systems to support office workflows.",
-      "Perform software testing and prepare technical documentation.",
+      "Build and maintain HRMS web applications.",
+      "Manage databases and integrate office systems.",
+      "Handle software testing and technical documentation.",
     ],
-    tags: [
-      "Web Development",
-      "Database Management",
-      "System Integration",
-      "Software Testing",
-      "Technical Documentation",
-    ],
+    tags: ["Web Development", "Database Management", "System Integration"],
   },
 ];

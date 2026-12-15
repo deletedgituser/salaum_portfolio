@@ -24,6 +24,27 @@ export interface AcademicEntry {
   details?: string[];
 }
 
+export type ArchitectureCategory =
+  | "idea"
+  | "architecture"
+  | "frontend"
+  | "backend";
+
+export interface ProjectArchitecture {
+  idea?: string[];
+  architecture?: string[];
+  frontend?: string[];
+  backend?: string[];
+}
+
+export interface ProjectGalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  category: ArchitectureCategory;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -36,6 +57,9 @@ export interface Project {
   featured?: boolean;
   role?: string;
   highlights?: string[];
+  confidentialNote?: string;
+  architecture?: ProjectArchitecture;
+  gallery?: ProjectGalleryItem[];
 }
 
 export interface EmploymentEntry {

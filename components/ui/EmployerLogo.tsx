@@ -29,7 +29,7 @@ export function EmployerLogo({ src, alt, name, className = "" }: EmployerLogoPro
         />
       ) : (
         <>
-          <span aria-hidden="true" className="font-semibold uppercase">
+          <span aria-hidden="true" className="font-semibold">
             {getInitials(name)}
           </span>
           <span className="sr-only">{name} logo</span>

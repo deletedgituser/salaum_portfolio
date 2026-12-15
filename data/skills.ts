@@ -8,8 +8,6 @@ export const skills: SkillGroup[] = [
       "Web Application Development",
       "Database Management",
       "System Integration",
-      "Software Testing",
-      "Technical Documentation",
     ],
   },
   {
@@ -24,10 +22,6 @@ export const skills: SkillGroup[] = [
   {
     id: "iot-monitoring",
     title: "IoT & Monitoring",
-    items: [
-      "IoT Integration",
-      "Real-Time Dashboard Development",
-      "Edge Computing",
-    ],
+    items: ["IoT Integration", "Real-Time Dashboards"],
   },
 ];

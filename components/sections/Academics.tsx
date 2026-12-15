@@ -7,12 +7,7 @@ import { Section } from "@/components/layout/Section";
 
 export function Academics() {
   return (
-    <Section
-      id="academics"
-      eyebrow="Education"
-      title="Academic Background"
-      description="Where I studied and what I focused on."
-    >
+    <Section id="academics" title="Academic Background">
       {academics.length === 0 ? (
         <EmptyState>Education entries will appear here soon.</EmptyState>
       ) : (
@@ -22,17 +17,19 @@ export function Academics() {
               <Reveal delay={index * 60}>
                 <Card>
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="text-lg font-semibold">{entry.credential}</h3>
+                    <h3 className="text-base font-semibold">
+                      {entry.credential}
+                    </h3>
                     <p className="text-sm text-muted-foreground">
                       {formatDateRange(entry.startDate, entry.endDate)}
                     </p>
                   </div>
-                  <p className="mt-1 text-sm font-medium text-foreground">
+                  <p className="mt-1 text-sm text-foreground">
                     {entry.institution}
                     {entry.field ? ` — ${entry.field}` : ""}
                   </p>
                   {entry.details && entry.details.length > 0 ? (
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
                       {entry.details.map((detail, detailIndex) => (
                         <li key={detailIndex}>{detail}</li>
                       ))}

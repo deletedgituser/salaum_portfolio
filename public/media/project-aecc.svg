@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16263d" />
+      <stop offset="1" stop-color="#0f1b2d" />
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3c06a" />
+      <stop offset="1" stop-color="#8a6a1f" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#8fb3e0" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#8fb3e0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)" />
+  <rect width="800" height="450" fill="url(#glow)" />
+
+  <g stroke="#8fb3e0" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 90h800M0 180h800M0 270h800M0 360h800" />
+    <path d="M100 0v450M200 0v450M300 0v450M400 0v450M500 0v450M600 0v450M700 0v450" />
+  </g>
+
+  <g transform="translate(96 76)">
+    <rect width="250" height="300" rx="20" fill="#14213d" stroke="#e3c06a" stroke-opacity="0.45" />
+    <rect x="26" y="28" width="198" height="40" rx="10" fill="#1e3a5f" stroke="#8fb3e0" stroke-opacity="0.28" />
+    <text x="125" y="54" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3" fill="#e3c06a">BALLOT</text>
+
+    <g>
+      <rect x="30" y="96" width="24" height="24" rx="6" fill="#e3c06a" fill-opacity="0.16" stroke="#e3c06a" />
+      <path d="M36 108l5 6 8-11" fill="none" stroke="#e3c06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="68" y="101" width="132" height="8" rx="4" fill="#8fb3e0" fill-opacity="0.3" />
+      <rect x="68" y="115" width="88" height="5" rx="2.5" fill="#8fb3e0" fill-opacity="0.16" />
+    </g>
+    <g transform="translate(0 62)">
+      <rect x="30" y="96" width="24" height="24" rx="6" fill="#e3c06a" fill-opacity="0.16" stroke="#e3c06a" />
+      <path d="M36 108l5 6 8-11" fill="none" stroke="#e3c06a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="68" y="101" width="132" height="8" rx="4" fill="#8fb3e0" fill-opacity="0.3" />
+      <rect x="68" y="115" width="96" height="5" rx="2.5" fill="#8fb3e0" fill-opacity="0.16" />
+    </g>
+    <g transform="translate(0 124)">
+      <rect x="30" y="96" width="24" height="24" rx="6" fill="#1e3a5f" stroke="#8fb3e0" stroke-opacity="0.35" />
+      <rect x="68" y="101" width="122" height="8" rx="4" fill="#8fb3e0" fill-opacity="0.24" />
+      <rect x="68" y="115" width="74" height="5" rx="2.5" fill="#8fb3e0" fill-opacity="0.14" />
+    </g>
+  </g>
+
+  <g transform="translate(404 86)">
+    <rect x="0" y="232" width="52" height="96" rx="10" fill="url(#bar)" fill-opacity="0.55" />
+    <rect x="74" y="176" width="52" height="152" rx="10" fill="url(#bar)" fill-opacity="0.75" />
+    <rect x="148" y="114" width="52" height="214" rx="10" fill="url(#bar)" />
+    <rect x="222" y="52" width="52" height="276" rx="10" fill="url(#bar)" />
+  </g>
+
+  <g transform="translate(680 74)">
+    <circle cx="0" cy="0" r="26" fill="#14213d" stroke="#e3c06a" stroke-opacity="0.5" />
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#8fb3e0" stroke-opacity="0.24" />
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#8fb3e0" stroke-opacity="0.12" />
+    <circle cx="0" cy="0" r="6" fill="#e3c06a" />
+  </g>
+
+  <rect x="404" y="34" width="150" height="34" rx="17" fill="#14213d" stroke="#e3c06a" stroke-opacity="0.4" />
+  <circle cx="424" cy="51" r="4" fill="#e3c06a" />
+  <text x="438" y="56" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2.5" fill="#e3c06a">LIVE · SSE</text>
+</svg>
