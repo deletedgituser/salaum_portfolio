@@ -1,0 +1,236 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { profile } from "@/data/profile";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+
+const links = [
+  { href: "#about", label: "Info" },
+  { href: "#academics", label: "Academics" },
+  { href: "#certificates", label: "Certificates" },
+  { href: "#projects", label: "Projects" },
+  { href: "#employment", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+] as const;
+
+export function Nav() {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef(true);
+
+  const closeMenu = (restoreFocus: boolean) => {
+    restoreFocusRef.current = restoreFocus;
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const panel = panelRef.current;
+    const trigger = triggerRef.current;
+    const previous = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const getFocusable = () =>
+      panel
+        ? Array.from(
+            panel.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          )
+        : [];
+
+    getFocusable()[0]?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        restoreFocusRef.current = true;
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    };
+
+    const media = window.matchMedia("(min-width: 768px)");
+    const onMediaChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        restoreFocusRef.current = false;
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    media.addEventListener("change", onMediaChange);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      media.removeEventListener("change", onMediaChange);
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+      if (restoreFocusRef.current) {
+        const target = previous instanceof HTMLElement ? previous : trigger;
+        target?.focus({ preventScroll: true });
+      }
+    };
+  }, [open]);
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6"
+      >
+        <a
+          href="#main"
+          className="rounded-md text-sm font-semibold tracking-tight transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {profile.name}
+        </a>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => (open ? closeMenu(true) : setOpen(true))}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          >
+            <span className="sr-only">Toggle navigation menu</span>
+            <span aria-hidden="true" className="relative block h-4 w-5">
+              <span
+                className={`absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+                  open ? "translate-y-[7px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[7px] h-0.5 w-5 rounded-full bg-current transition-opacity duration-200 ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out ${
+                  open ? "-translate-y-[7px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
+      </nav>
+      </header>
+
+      <div
+        className={`fixed inset-0 z-50 transition-opacity duration-300 md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+          <div
+            aria-hidden="true"
+            onClick={() => closeMenu(true)}
+            className="absolute inset-0 bg-foreground/15 backdrop-blur-lg"
+          />
+          <div
+            ref={panelRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className={`absolute inset-x-0 top-0 border-b border-border bg-background p-4 shadow-xl transition-all duration-300 ease-out ${
+              open ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
+            }`}
+          >
+            <div className="mx-auto flex max-w-5xl items-center justify-between px-2 pb-3">
+              <span className="text-sm font-semibold tracking-tight">
+                {profile.name}
+              </span>
+              <button
+                type="button"
+                onClick={() => closeMenu(true)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span className="sr-only">Close navigation menu</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="h-5 w-5"
+                >
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <ul className="mx-auto flex max-w-5xl flex-col gap-1">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => closeMenu(false)}
+                    className="block rounded-md px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mx-auto mt-3 flex max-w-5xl items-center gap-3 border-t border-border px-2 pt-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Appearance
+              </span>
+              <ThemeToggle />
+            </div>
+          </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,71 @@
+export type IsoMonth = `${number}-${number}`;
+
+export type EndDate = IsoMonth | "present";
+
+export interface Profile {
+  name: string;
+  headline: string;
+  bio: string[];
+  location?: string;
+  avatarSrc?: string;
+  avatarAlt?: string;
+  resumeUrl?: string;
+}
+
+export interface AcademicEntry {
+  id: string;
+  institution: string;
+  credential: string;
+  field?: string;
+  startDate: IsoMonth;
+  endDate?: EndDate;
+  details?: string[];
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  url?: string;
+  repoUrl?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  tags?: string[];
+}
+
+export interface EmploymentEntry {
+  id: string;
+  employer: string;
+  role: string;
+  location?: string;
+  startDate: IsoMonth;
+  endDate?: EndDate;
+  achievements?: string[];
+  logoSrc?: string;
+  logoAlt?: string;
+}
+
+export interface Certificate {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: IsoMonth;
+  credentialId?: string;
+  credentialUrl?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  skills?: string[];
+}
+
+export interface SocialLink {
+  label: string;
+  url: string;
+  icon?: string;
+}
+
+export interface ContactDetails {
+  email: string;
+  phone?: string;
+  location?: string;
+  socials: SocialLink[];
+}
