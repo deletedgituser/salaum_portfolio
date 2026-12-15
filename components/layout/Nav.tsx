@@ -164,8 +164,8 @@ export function Nav() {
       </header>
 
       <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 md:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`fixed inset-0 z-50 md:hidden ${
+          open ? "" : "pointer-events-none"
         }`}
         aria-hidden={!open}
         inert={!open}
@@ -173,7 +173,9 @@ export function Nav() {
           <div
             aria-hidden="true"
             onClick={() => closeMenu(true)}
-            className="absolute inset-0 bg-foreground/15 backdrop-blur-lg"
+            className={`absolute inset-0 bg-foreground/15 transition-opacity duration-200 ${
+              open ? "opacity-100 backdrop-blur-lg" : "opacity-0 backdrop-blur-none"
+            }`}
           />
           <div
             ref={panelRef}

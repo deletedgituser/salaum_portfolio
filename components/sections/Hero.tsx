@@ -5,11 +5,11 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto w-full max-w-5xl px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24"
+      className="mx-auto w-full max-w-5xl px-4 pb-10 pt-12 sm:px-6 sm:pb-16 sm:pt-24"
     >
       <div className="flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground sm:text-sm">
             {profile.headline}
           </p>
           <h1
@@ -18,8 +18,8 @@ export function Hero() {
           >
             {profile.name}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-            {profile.bio[0] ?? ""}
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
+            {profile.intro ?? profile.bio[0] ?? ""}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -44,7 +44,7 @@ export function Hero() {
             width={192}
             height={192}
             priority
-            className="h-36 w-36 rounded-2xl object-cover sm:h-48 sm:w-48"
+            className="h-36 w-36 rounded-2xl border border-border object-cover shadow-sm sm:h-48 sm:w-48"
           />
         ) : null}
       </div>

@@ -5,6 +5,7 @@ export type EndDate = IsoMonth | "present";
 export interface Profile {
   name: string;
   headline: string;
+  intro?: string;
   bio: string[];
   location?: string;
   avatarSrc?: string;

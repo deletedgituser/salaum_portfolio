@@ -8,6 +8,8 @@ export const certificates: Certificate[] = [
     issueDate: "2025-06",
     credentialId: "CERT-0000-0001",
     credentialUrl: "https://example.com/verify/placeholder",
+    imageSrc: "/media/certificate-badge.svg",
+    imageAlt: "Placeholder certificate badge",
     skills: ["Placeholder Skill", "Another Skill"],
   },
   {
@@ -15,7 +17,7 @@ export const certificates: Certificate[] = [
     title: "[Another Certificate]",
     issuer: "[Issuing Organization]",
     issueDate: "2024-11",
-    imageSrc: "/media/project-placeholder.svg",
+    imageSrc: "/media/certificate-badge.svg",
     imageAlt: "Placeholder certificate badge",
   },
 ];
