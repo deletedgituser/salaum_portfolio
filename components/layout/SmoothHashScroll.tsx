@@ -42,12 +42,17 @@ export function SmoothHashScroll() {
       }
 
       event.preventDefault();
-      event.stopPropagation();
 
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
       window.history.pushState(null, "", url.hash);
+
+      if (document.body.style.overflow === "hidden") {
+        document.body.style.overflow = "";
+        document.body.style.paddingRight = "";
+      }
+
       element.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
         block: "start",
